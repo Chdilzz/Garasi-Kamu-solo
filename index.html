@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GARASI KAMU - Rental Motor Solo. Pilih motor, tentukan tanggal, dan pesan dengan mudah.">
+  <title>GARASI KAMU | Rental Motor Solo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+    /* Memastikan seluruh teks di bagian #pengantar terlihat jelas & kontras */
+    #pengantar,
+    #pengantar h2,
+    #pengantar p,
+    #pengantar strong {
+      color: #ffffff !important;
+    }
+
+    #pengantar .kicker {
+      color: #facc15 !important; /* Kuning emas agar menonjol */
+    }
+
+    /* Jaga-jaga jika ada teks dengan warna gelap/transparan di elemen umum */
+    body {
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="GARASI KAMU beranda">
+        <img src="assets/logo-garasi-kamu.jpg" alt="Logo GARASI KAMU">
+        <span class="brand-name">GARASI KAMU<small>RENTAL MOTOR SOLO</small></span>
+      </a>
+      <nav id="mainNav">
+        <a href="#home">Beranda</a><a href="#pengantar">Tentang Kami</a><a href="#motor">Pilihan Motor</a><a href="#keunggulan">Keunggulan</a><a href="#testimoni">Testimoni</a><a href="#kontak">Kontak</a>
+      </nav>
+      <a class="nav-cta" href="#motor">Sewa Sekarang ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+    </div>
+  </header>
+ 
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">★ Rental Motor Solo</div>
+          <h1>Jelajahi Solo,<br><span>bebas ke mana saja.</span></h1>
+          <p class="hero-copy">Perjalanan lebih praktis dimulai dari motor yang tepat. Pilih motor favoritmu, tentukan tanggal sewa, dan hubungi kami untuk melakukan pemesanan.</p>
+          <div class="hero-actions"><a class="btn" href="#motor">Lihat Pilihan Motor →</a><a class="btn-outline" href="#keunggulan">Kenapa Garasi Kamu?</a></div>
+          <div class="hero-note">📍 Melayani area Solo dan sekitarnya</div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-orbit"></div>
+          <img class="hero-logo" src="assets/logo-garasi-kamu.jpg" alt="Logo GARASI KAMU">
+          <div class="floating-tag tag-one">Pilihan motor<strong>Untuk kebutuhanmu</strong></div>
+          <div class="floating-tag tag-two">Booking mudah<strong>Via WhatsApp</strong></div>
+        </div>
+      </div>
+    </section>
+ 
+    <div class="container search-wrap">
+      <div class="search-panel">
+        <div class="field"><label for="searchInput">Cari motor</label><input id="searchInput" type="search" placeholder="Contoh: Scoopy, Vario..."></div>
+        <div class="field"><label for="categorySelect">Jenis motor</label><select id="categorySelect"><option value="semua">Semua jenis</option><option value="matic">Matic</option><option value="terlaris">Terlaris</option></select></div>
+        <div class="field"><label for="sortSelect">Urutkan harga</label><select id="sortSelect"><option value="default">Rekomendasi</option><option value="low">Termurah</option><option value="high">Termahal</option></select></div>
+        <button class="btn" id="searchBtn">Cari Motor</button>
+      </div>
+    </div>
+ 
+ 
+    <section class="section intro-section about-section" id="pengantar">
+      <div class="container intro-grid">
+        <div class="intro-copy">
+          <div class="kicker">SELAMAT DATANG DI SEWA MOTOR SOLO GARASI KAMU</div>
+          <h2>SAHABAT SEJATI LIBURANMU</h2>
+          
+          <p>
+            Lagi ada rencana jalan-jalan ke Solo? Atau sedang ada keperluan di Solo dan butuh kendaraan yang praktis? Tenang, 
+            Sewa Motor Solo Garasi Kamu siap jadi teman perjalananmu
+          </p>
+          <p>
+            Berdiri sejak tahun 2018, kami hadir untuk membantu perjalananmu jadi lebih mudah, nyaman, dan menyenangkan. Dengan pilihan motor yang terawat, 
+            harga sewa yang ramah di kantong, serta pelayanan yang ramah, kami ingin memastikan setiap perjalananmu terasa lebih praktis tanpa ribet.
+          </p>
+          <p>
+            Mau keliling kota Solo, berburu kuliner, mengunjungi tempat wisata, urusan pekerjaan, atau sekadar jalan-jalan santai? Semua bisa lebih mudah dengan motor dari kami. Tersedia juga layanan antar-jemput motor untuk memudahkanmu mendapatkan kendaraan sesuai kebutuhan.
+          </p>
+          <p>
+          Bagi kami, bukan hanya soal menyewakan motor, tetapi juga tentang memberikan pengalaman perjalanan yang menyenangkan dan membuat pelanggan merasa nyaman.
+          </p>
+          <p>
+          Yuk, jangan ragu untuk memilih Sewa Motor Solo Garasi Kamu sebagai teman perjalananmu. Nikmati kebebasan menjelajahi Solo dengan lebih mudah, praktis, dan tentunya menyenangkan!
+          </p>
+          <p>
+          SEWA MOTOR SOLO GARASI KAMU – SAHABAT SEJATI LIBURANMU.
+          </p>
+          <p>
+          Karena setiap perjalanan punya cerita, dan kami siap menemanimu menciptakan cerita yang berkesan!
+          </p>
+          <p class="intro-signature">Salam hangat,<br><strong>GARASI KAMU – Rental Motor Solo.</strong></p>
+        </div>
+        <div class="intro-photo">
+          <!-- Ganti gambar ini dengan foto armada/tim GARASI KAMU -->
+          <img src="assets/logo-garasi-kamu.jpg" alt="Armada GARASI KAMU"
+               onerror="this.style.display='none';this.parentElement.classList.add('image-placeholder')">
+          <span class="placeholder-label">Tambahkan foto GARASI KAMU<br><small>assets/kata-pengantar.jpg</small></span>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="section motor-section" id="motor">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">Temukan kendaraanmu</div><h2>Motor pilihan untuk perjalananmu</h2><p class="sub">Pilih motor yang sesuai dengan gaya dan kebutuhan perjalanan. Harga di bawah ini merupakan contoh dan dapat kamu ubah sesuai tarif rental sebenarnya.</p></div>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="semua">Semua</button>
+          <button class="filter" data-filter="matic">Matic</button>
+          <button class="filter" data-filter="terlaris">Terlaris</button>
+        </div>
+        <div class="motor-grid" id="motorGrid"></div>
+      </div>
+    </section>
+    <section class="section testimonial-section" id="testimoni">
+  <div class="container">
+ 
+    <div class="section-head">
+      <div>
+        <div class="kicker">testimoni pelanggan kami</div>
+        <h2>Apa Kata Mereka?</h2>
+        <p class="sub">
+          Kepuasan pelanggan adalah kebahagiaan kami.
+          Berikut beberapa testimoni dari pelanggan yang telah
+          menggunakan layanan Rental Motor Di GARASI KAMU.
+        </p>
+      </div>
+    </div>
+ 
+    <div class="testimonial-grid">
+ 
+      <!-- TESTIMONI 1 -->
+      <article class="testimonial-card">
+        <div class="testimonial-image">
+          <img src="assets/testimoni/testi1.jpeg"
+               alt="Bukti testimoni pelanggan 1">
+        </div>
+        <div class="testimonial-content">
+          <div class="testimonial-stars">★★★★★</div>
+          <h3>DOKUMENTASI 1</h3>
+          <p>
+            "Motornya bersih dan terawat, 
+            dipakai keliling Solo seharian terasa nyaman dan irit bensin. 
+            Proses booking lewat WhatsApp juga cepat dan ramah."
+          </p>
+          <span class="testimonial-label">Tanggapan Pelanggan GARASI KAMU</span>
+        </div>
+      </article>
+ 
+      <!-- TESTIMONI 2 -->
+      <article class="testimonial-card">
+        <div class="testimonial-image">
+          <img src="assets/testimoni/testi2.jpeg"
+               alt="Bukti testimoni pelanggan 2">
+        </div>
+        <div class="testimonial-content">
+          <div class="testimonial-stars">★★★★★</div>
+          <h3>DOKUMENTASI 2</h3>
+          <p>
+            "Pelayanan adminnya fast response banget, pas butuh motor mendadak buat urusan 
+            di Solo langsung dibantu sampai beres tanpa ribet."
+          </p>
+          <span class="testimonial-label">Tanggapan Pelanggan GARASI KAMU</span>
+        </div>
+      </article>
+ 
+      <!-- TESTIMONI 3 -->
+      <article class="testimonial-card">
+        <div class="testimonial-image">
+          <img src="assets/testimoni/testi3.jpeg"
+               alt="Bukti testimoni pelanggan 3">
+        </div>
+        <div class="testimonial-content">
+          <div class="testimonial-stars">★★★★★</div>
+          <h3>DOKUMENTASI 3</h3>
+          <p>
+            "Harga sewanya ramah di kantong dengan kondisi unit yang prima. Sangat membantu buat liburan santai bareng pasangan di area Solo."
+          </p>
+          <span class="testimonial-label">Tanggapan Pelanggan GARASI KAMU</span>
+        </div>
+      </article>
+ 
+        <!-- TESTIMONI 4 -->
+      <article class="testimonial-card">
+        <div class="testimonial-image">
+          <img src="assets/testimoni/testi4.jpeg"
+               alt="Bukti testimoni pelanggan 4">
+        </div>
+        <div class="testimonial-content">
+          <div class="testimonial-stars">★★★★★</div>
+          <h3>DOKUMENTASI 4</h3>
+          <p>
+            "Enak banget pakai layanan Garasi Kamu, rem dan mesin motornya aman dipakai jalan jauh, serah terima unitnya juga jelas dan transparan."
+          </p>
+          <span class="testimonial-label">Tanggapan Pelanggan GARASI KAMU</span>
+        </div>
+      </article>
+  
+      <!-- TESTIMONI 5 -->
+      <article class="testimonial-card">
+        <div class="testimonial-image">
+          <img src="assets/testimoni/testi5.jpeg"
+               alt="Bukti testimoni pelanggan 5">
+        </div>
+        <div class="testimonial-content">
+          <div class="testimonial-stars">★★★★★</div>
+          <h3>DOKUMENTASI 5</h3>
+          <p>
+            "Dari awal tanya ketersediaan sampai pengembalian motor semuanya lancar. Recommended buat siapa saja yang cari rental motor terpercaya di Solo."
+          </p>
+          <span class="testimonial-label">Tanggapan Pelanggan GARASI KAMU</span>
+        </div>
+      </article>
+      <!-- TESTIMONI 6 -->
+      <article class="testimonial-card">
+        <div class="testimonial-image">
+          <img src="assets/testimoni/testi6.jpeg"
+               alt="Bukti testimoni pelanggan 6">
+        </div>
+        <div class="testimonial-content">
+          <div class="testimonial-stars">★★★★★</div>
+          <h3>DOKUMENTASI 6</h3>
+          <p>
+            "Pilihan motornya banyak dan kondisinya siap pakai. Liburan kulineran di Solo jadi jauh lebih praktis karena mobilitas gampang."
+          </p>
+          <span class="testimonial-label">Tanggapan Pelanggan GARASI KAMU</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+    <section class="section why" id="keunggulan">
+      <div class="container">
+        <div class="kicker">Pengalaman sewa lebih mudah</div><h2>Kenapa memilih GARASI KAMU?</h2>
+        <p class="sub">Kami ingin proses penyewaan terasa sederhana sejak memilih motor sampai mengatur detail pemesanan.</p>
+        <div class="benefits">
+          <article class="benefit"><div class="benefit-icon">🏍️</div><h3>Pilihan motor beragam</h3><p>Temukan pilihan motor untuk aktivitas harian, perjalanan santai, maupun kebutuhan mobilitas di Solo.</p></article>
+          <article class="benefit"><div class="benefit-icon">📱</div><h3>Booking praktis</h3><p>Detail pesanan dapat langsung dikirim ke WhatsApp agar komunikasi dengan admin lebih mudah.</p></article>
+          <article class="benefit"><div class="benefit-icon">📍</div><h3>Area Solo</h3><p>Informasi lokasi dan ketentuan pengambilan motor dapat dikonfirmasi langsung kepada admin.</p></article>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2>Siap menjelajahi Solo?</h2><p>Pilih motor favoritmu dan konsultasikan tanggal sewa bersama admin GARASI KAMU.</p></div>
+          <a class="btn" href="#motor">Pilih Motor Sekarang ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+ 
+  <footer id="kontak">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-brand"><img src="assets/logo-garasi-kamu.jpg" alt=""><div><strong>GARASI KAMU</strong><div style="color:var(--yellow);font-size:10px;letter-spacing:2px;margin-top:4px">RENTAL MOTOR SOLO</div></div></div><p>Teman perjalananmu untuk menjelajahi Solo dengan lebih praktis.</p></div>
+        <div><h4>Navigasi</h4><div class="footer-links"><a href="#home">Beranda</a><a href="#motor">Pilihan Motor</a><a href="#keunggulan">Keunggulan</a></div></div>
+        <div><h4>Hubungi Kami</h4><p>WhatsApp: <span id="waDisplay">Nomor admin belum diatur</span><br>Lokasi: Jl. Bibis Kulon, RT.02/RW.17, Gilingan, Kec. Banjarsari, Kota Surakarta, Jawa Tengah 57134</p><a id="footerWa" href="#" target="_blank" rel="noopener">Hubungi admin ↗</a>
+        <!-- 4 MEDSOS -->
+          <div class="social-links" aria-label="Media sosial">
+            <!-- WhatsApp -->
+            <a class="social-btn wa" href="https://wa.me/62895628533344?text=Halo%20GARASI%20KAMU%2C%20saya%20ingin%20bertanya%20sewa%20motor." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.75 14.07c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.63-.61-2.87-1.24-4.74-4.13-4.89-4.32-.14-.19-1.17-1.55-1.17-2.96 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38.01.55.02.18.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2.01 1.11.99 2.05 1.3 2.34 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+            </a>
+
+            <!-- Instagram (2 Pilihan Link) -->
+            <div class="ig-dropdown">
+              <button type="button" class="social-btn ig" id="igToggleBtn" aria-expanded="false" aria-label="Pilihan Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                </svg>
+              </button>
+
+              <div class="ig-menu" id="igMenu">
+                <a href="https://www.instagram.com/rentalmotorsolo.garasikamu?gwpx=MTJkOW94dmFobXY0ZQ==" target="_blank" rel="noopener noreferrer">IG 1 Garasi Kamu </a>
+                <a href="https://www.instagram.com/sewamotorsolo_garasikamu?knvt=NGlzazI0NG1kcTFm" target="_blank" rel="noopener noreferrer">IG 2 Garasi Kamu</a>
+                <a href="https://www.instagram.com/sewamotordisolo_garasikamu?evlk=MWttZ25jZnVkN2Ji" target="_blank" rel="noopener noreferrer">IG 3 Garasi Kamu</a>
+              </div>
+            </div>
+
+            <!-- TikTok -->
+            <a class="social-btn tt" href="https://www.tiktok.com/@sewa.motor.garasi?_r=1&_t=ZS-9BvyluOBPaG" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </a>
+
+            <!-- Facebook -->
+            <a class="social-btn fb" href="https://www.facebook.com/profile.php?id=61568211573429&mibextid=rS40aB7S9Ucbxw6v" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+              </svg>
+            </a>
+          </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> GARASI KAMU – RENTAL MOTOR SOLO. Semua hak dilindungi.</div>
+    </div>
+  </footer>
+ 
+  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="modalTitle">Booking motor</h3><button class="close" id="closeModal" aria-label="Tutup">×</button></div>
+      <p class="modal-desc">Isi data awal berikut. Pesanan akan diteruskan ke WhatsApp admin untuk konfirmasi ketersediaan dan persyaratan sewa.</p>
+      <form class="modal-form" id="bookingForm">
+        <div><label for="customerName">Nama lengkap</label><input id="customerName" required placeholder="Masukkan nama kamu"></div>
+        <div><label for="customerPhone">Nomor WhatsApp kamu</label><input id="customerPhone" required inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+        <div><label for="selectedMotor">Pilihan motor</label><select id="selectedMotor" required></select></div>
+        <div><label for="startDate">Tanggal mulai sewa</label><input id="startDate" type="date" required></div>
+        <div><label for="duration">Durasi sewa (hari)</label><input id="duration" type="number" min="1" value="1" required></div>
+        <div class="total"><span>Estimasi biaya</span><span id="totalPrice">Rp0</span></div>
+        <button class="send" type="submit">Lanjutkan ke WhatsApp ↗</button>
+      </form>
+      <p class="fineprint">Harga dan ketersediaan akan dikonfirmasi admin. Form ini belum melakukan pembayaran atau mengunci unit motor.</p>
+    </div>
+  </div>
+ 
+    <script src="js/script.js"></script>
+</body>
+</html>
