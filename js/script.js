@@ -39,7 +39,6 @@ function renderMotors(){
   grid.innerHTML = list.length ? list.map(m=>`
     <article class="motor-card">
       <div class="motor-image">
-        <span class="availability">● Hubungi admin</span>
         <img src="${m.image}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'">
       </div>
       <div class="motor-info">
