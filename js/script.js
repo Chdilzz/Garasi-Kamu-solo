@@ -23,7 +23,7 @@ const MOTORS = [
   },
   {
     id: "scoopy",
-    name: "Honda Scoopy ",
+    name: "Honda Scoopy",
     category: ["matic", "terlaris"],
     price: 100000,
     cc: "110cc",
@@ -63,10 +63,10 @@ const MOTORS = [
   },
   {
     id: "nmax-155",
-    name: "Honda N-MAX 150",
+    name: "Yamaha NMAX 155",
     category: ["matic", "terlaris"],
     price: 150000,
-    cc: "150cc",
+    cc: "155cc",
     transmission: "Matic",
     status: "Tersedia",
     image: "assets/foto motor/nmax155.jpeg"
@@ -79,7 +79,7 @@ const MOTORS = [
     cc: "160cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/foto motor/pcx160.jpeg"
+    image: "assets/foto motor/pcx.jpeg"
   }
 ];
 
@@ -195,8 +195,11 @@ function updateTotalPrice() {
   if (!selectedMotor || !duration || !totalPrice) return;
   const opt = selectedMotor.options[selectedMotor.selectedIndex];
   const unitPrice = opt ? Number(opt.getAttribute("data-price") || 0) : 0;
-  const days = Math.max(1, Number(duration.value || 1));
-  totalPrice.textContent = formatRupiah(unitPrice * days);
+  const durVal = Number(duration.value || 1);
+
+  // Jika pilih 12 jam (value="0.5"), harga 1 hari dikurangi 20.000
+  const estimated = durVal === 0.5 ? Math.max(0, unitPrice - 20000) : unitPrice * durVal;
+  totalPrice.textContent = formatRupiah(estimated);
 }
 
 function openBookingModal(motorId) {
@@ -209,8 +212,8 @@ function openBookingModal(motorId) {
     const today = new Date().toISOString().split("T")[0];
     startDate.value = today;
   }
-  if (duration && (!duration.value || Number(duration.value) < 1)) {
-    duration.value = 1;
+  if (duration) {
+    duration.value = "1";
   }
   updateTotalPrice();
   bookingModal.classList.add("show");
@@ -300,7 +303,7 @@ if (selectedMotor) {
 }
 
 if (duration) {
-  duration.addEventListener("input", updateTotalPrice);
+  duration.addEventListener("change", updateTotalPrice);
 }
 
 if (bookingForm) {
@@ -308,14 +311,16 @@ if (bookingForm) {
     e.preventDefault();
     const opt = selectedMotor ? selectedMotor.options[selectedMotor.selectedIndex] : null;
     const motorLabel = opt ? opt.textContent : "-";
-    const days = Math.max(1, Number(duration ? duration.value : 1));
+    const durOpt = duration ? duration.options[duration.selectedIndex] : null;
+    const durasiLabel = durOpt ? durOpt.textContent : "1 Hari";
+
     const pesan = [
       "Halo GARASI KAMU, saya ingin booking motor:",
       `• Nama: ${customerName ? customerName.value.trim() : "-"}`,
       `• No. WA: ${customerPhone ? customerPhone.value.trim() : "-"}`,
       `• Motor: ${motorLabel}`,
       `• Tanggal Mulai: ${startDate ? startDate.value : "-"}`,
-      `• Durasi: ${days} hari`,
+      `• Durasi: ${durasiLabel}`,
       `• Estimasi Biaya: ${totalPrice ? totalPrice.textContent : "Rp0"}`
     ].join("\n");
 
