@@ -1033,33 +1033,32 @@ footer h4 {
   z-index: 9999 !important;
 }
 
-.float-item {
-  width: 46px !important;
-  height: 46px !important;
+.float-item,
+.float-item.wa-main {
+  width: 56px !important;
+  height: 56px !important;
   border-radius: 50% !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   overflow: hidden !important;
-  background: #ffffff !important;
+  background: transparent !important;
+  padding: 0 !important;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32) !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-.float-item:hover {
+.float-item:hover,
+.float-item.wa-main:hover {
   transform: translateY(-2px) scale(1.05) !important;
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4) !important;
-}
-
-.float-item.wa-main {
-  width: 58px !important;
-  height: 58px !important;
 }
 
 .float-item img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
+  transform: scale(1.22) !important;
   border-radius: 50% !important;
   display: block !important;
   font-size: 0 !important;
@@ -1334,13 +1333,9 @@ footer h4 {
     gap: 8px !important;
   }
 
-  .float-item {
-    width: 42px !important;
-    height: 42px !important;
-  }
-
+  .float-item,
   .float-item.wa-main {
-    width: 52px !important;
-    height: 52px !important;
+    width: 50px !important;
+    height: 50px !important;
   }
 }
