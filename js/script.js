@@ -75,7 +75,7 @@ const MOTORS = [
     id: "pcx-160",
     name: "Honda PCX 160",
     category: ["matic", "terlaris"],
-    price: 130000,
+    price: 150000,
     cc: "160cc",
     transmission: "Matic",
     status: "Tersedia",
