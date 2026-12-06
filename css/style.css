@@ -1088,6 +1088,47 @@ footer h4 {
   display: block;
 }
 
+.float-ig-dropdown {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.float-ig-menu {
+  display: none;
+  position: absolute;
+  right: 72px;
+  bottom: 0;
+  min-width: 195px;
+  background: #171747;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  z-index: 10000;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.float-ig-menu.open {
+  display: flex;
+}
+
+.float-ig-menu a {
+  padding: 9px 13px;
+  border-radius: 9px;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.float-ig-menu a:hover {
+  background: rgba(255, 201, 40, 0.2);
+  color: #FFC928;
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
   .hero-grid,
@@ -1367,6 +1408,13 @@ footer h4 {
   .float-item svg {
     width: 25px;
     height: 25px;
+  }
+
+  .float-ig-menu {
+    right: 65px;
+    bottom: 0;
+    min-width: 185px;
+    max-width: calc(100vw - 90px);
   }
 }
 
