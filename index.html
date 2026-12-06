@@ -322,6 +322,19 @@
         <div><label for="selectedMotor">Pilihan motor</label><select id="selectedMotor" required></select></div>
         <div><label for="startDate">Tanggal mulai sewa</label><input id="startDate" type="date" required></div>
         <div><label for="duration">Durasi sewa (hari)</label><input id="duration" type="number" min="1" value="1" required></div>
+        <div>
+          <label for="duration">Durasi sewa</label>
+          <select id="duration" required>
+            <option value="0.5">12 Jam</option>
+            <option value="1" selected>1 Hari</option>
+            <option value="2">2 Hari</option>
+            <option value="3">3 Hari</option>
+            <option value="4">4 Hari</option>
+            <option value="5">5 Hari</option>
+            <option value="6">6 Hari</option>
+            <option value="7">7 Hari (1 Minggu)</option>
+          </select>
+        </div>
         <div class="total"><span>Estimasi biaya</span><span id="totalPrice">Rp0</span></div>
         <button class="send" type="submit">Lanjutkan ke WhatsApp ↗</button>
       </form>
