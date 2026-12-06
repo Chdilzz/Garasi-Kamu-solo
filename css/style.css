@@ -1031,7 +1031,7 @@ footer h4 {
   flex-direction: column !important;
   align-items: center !important;
   gap: 11px !important;
-  z-index: 9999 !important;
+  z-index: 40 !important;
 }
 
 .float-item,
@@ -1107,7 +1107,7 @@ footer h4 {
   border-radius: 14px;
   padding: 6px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-  z-index: 10000;
+  z-index: 45;
   flex-direction: column;
   gap: 4px;
 }
