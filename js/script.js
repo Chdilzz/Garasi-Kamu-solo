@@ -25,7 +25,7 @@ const MOTORS = [
     id: "scoopy",
     name: "Honda Scoopy ",
     category: ["matic", "terlaris"],
-    price: 10000,
+    price: 100000,
     cc: "110cc",
     transmission: "Matic",
     status: "Tersedia",
