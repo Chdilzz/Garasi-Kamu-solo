@@ -1276,9 +1276,14 @@ body {
 /* Pastikan menu 3 link Instagram tidak keluar/mepet tepi kanan di HP */
 @media (max-width: 650px) {
   .ig-menu {
-    left: auto;
-    right: 0;
+    bottom: auto;
+    top: 50px;
+    left: 0;
+    min-width: 210px;
+    max-width: calc(100vw - 48px);
+    z-index: 40;
   }
+}
 
   .motor-image {
     height: auto;
