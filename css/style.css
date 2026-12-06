@@ -1019,7 +1019,7 @@ footer h4 {
   line-height: 1.5;
 }
 
-/* ===== TUMPUKAN LOGO GAMBAR MELAYANG POJOK KANAN BAWAH ===== */
+/* ===== TUMPUKAN IKON MELAYANG POJOK KANAN BAWAH ===== */
 .float-stack {
   position: fixed !important;
   right: 18px !important;
@@ -1041,11 +1041,27 @@ footer h4 {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  overflow: hidden !important;
-  background: transparent !important;
+  color: #ffffff !important;
   padding: 0 !important;
+  border: 2px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32) !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.float-item.fb {
+  background: #1877F2 !important;
+}
+
+.float-item.tt {
+  background: #111318 !important;
+}
+
+.float-item.ig {
+  background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4) !important;
+}
+
+.float-item.wa {
+  background: #25D366 !important;
 }
 
 .float-item:hover,
@@ -1054,14 +1070,10 @@ footer h4 {
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4) !important;
 }
 
-.float-item img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  transform: scale(1.24) !important;
-  border-radius: 50% !important;
-  display: block !important;
-  font-size: 0 !important;
+.float-item svg {
+  width: 25px;
+  height: 25px;
+  display: block;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -1337,6 +1349,11 @@ footer h4 {
   .float-item.wa-main {
     width: 50px !important;
     height: 50px !important;
+  }
+
+  .float-item svg {
+    width: 22px;
+    height: 22px;
   }
 }
 
