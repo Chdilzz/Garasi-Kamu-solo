@@ -49,7 +49,7 @@ const MOTORS = [
     cc: "125cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/vario-125.jpeg"
+    image: "assets/foto motor/vario125.jpeg"
   },
   {
     id: "vario-160",
