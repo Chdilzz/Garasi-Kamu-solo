@@ -9,7 +9,7 @@ const MOTORS = [
     cc: "110cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/beat.jpg"
+    image: "assets/foto motor/beatdeluxe.jpeg"
   },
   {
     id: "beat-street",
@@ -19,17 +19,17 @@ const MOTORS = [
     cc: "110cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/beat-street.jpg"
+    image: "assets/foto motor/beatstreet.jpeg"
   },
   {
-    id: "scoopy-prestise",
-    name: "Honda Scoopy Prestige",
+    id: "scoopy",
+    name: "Honda Scoopy ",
     category: ["matic", "terlaris"],
     price: 75000,
     cc: "110cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/scoopy.jpg"
+    image: "assets/foto motor/scoopy.jpeg"
   },
   {
     id: "genio",
@@ -39,7 +39,7 @@ const MOTORS = [
     cc: "110cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/genio.jpg"
+    image: "assets/foto motor/genio.jpeg"
   },
   {
     id: "vario-125",
@@ -49,7 +49,7 @@ const MOTORS = [
     cc: "125cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/vario-125.jpg"
+    image: "assets/vario-125.jpeg"
   },
   {
     id: "vario-150",
@@ -59,7 +59,7 @@ const MOTORS = [
     cc: "150cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/vario-150.jpg"
+    image: "assets/vario-150.jpeg"
   },
   {
     id: "vario-160",
@@ -69,7 +69,7 @@ const MOTORS = [
     cc: "160cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/vario-160.jpg"
+    image: "assets/foto motor/vario160.jpeg"
   },
   {
     id: "pcx-160",
@@ -79,7 +79,7 @@ const MOTORS = [
     cc: "160cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/pcx.jpg"
+    image: "assets/pcx.jpeg"
   },
   {
     id: "nmax",
@@ -89,17 +89,17 @@ const MOTORS = [
     cc: "155cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/nmax.jpg"
+    image: "assets/foto motor/nmax.jpeg"
   },
   {
-    id: "aerox-155",
-    name: "Yamaha Aerox 155",
+    id: "nmax-155",
+    name: "NMAX 155",
     category: ["matic", "terlaris"],
     price: 110000,
     cc: "155cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/aerox.jpg"
+    image: "assets/nmax155.jpeg"
   },
   {
     id: "fazzio",
