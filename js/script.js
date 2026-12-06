@@ -203,7 +203,46 @@ igToggleBtn?.addEventListener("click", (e) => {
   const isOpen = igMenu?.classList.toggle("open");
   igToggleBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const searchBtn = document.getElementById("searchBtn");
+  const searchInput = document.getElementById("searchInput");
+  const categorySelect = document.getElementById("categorySelect");
+  const sortSelect = document.getElementById("sortSelect");
+  const motorSection = document.getElementById("motor");
 
+  function jalankanFilterDanScroll() {
+    // Jika di script.js sudah ada fungsi render/filter (misalnya renderMotor()), panggil di sini:
+    // if (typeof renderMotor === "function") renderMotor();
+
+    if (motorSection) {
+      motorSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  if (searchBtn) {
+    searchBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      jalankanFilterDanScroll();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        jalankanFilterDanScroll();
+      }
+    });
+  }
+
+  // Opsional: jika jenis motor atau urutan harga diubah, langsung perbarui tampilan motor
+  if (categorySelect && typeof renderMotor === "function") {
+    categorySelect.addEventListener("change", renderMotor);
+  }
+  if (sortSelect && typeof renderMotor === "function") {
+    sortSelect.addEventListener("change", renderMotor);
+  }
+});
 document.addEventListener("click", () => {
   igMenu?.classList.remove("open");
   igToggleBtn?.setAttribute("aria-expanded", "false");
