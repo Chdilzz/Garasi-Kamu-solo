@@ -5,7 +5,7 @@ const MOTORS = [
     id: "beat-deluxe",
     name: "Honda Beat Deluxe",
     category: ["matic"],
-    price: 65000,
+    price: 80000,
     cc: "110cc",
     transmission: "Matic",
     status: "Tersedia",
@@ -15,7 +15,7 @@ const MOTORS = [
     id: "beat-street",
     name: "Honda Beat Street",
     category: ["matic"],
-    price: 65000,
+    price: 80000,
     cc: "110cc",
     transmission: "Matic",
     status: "Tersedia",
@@ -25,7 +25,7 @@ const MOTORS = [
     id: "scoopy",
     name: "Honda Scoopy ",
     category: ["matic", "terlaris"],
-    price: 75000,
+    price: 10000,
     cc: "110cc",
     transmission: "Matic",
     status: "Tersedia",
@@ -35,7 +35,7 @@ const MOTORS = [
     id: "genio",
     name: "Honda Genio",
     category: ["matic"],
-    price: 65000,
+    price: 80000,
     cc: "110cc",
     transmission: "Matic",
     status: "Tersedia",
@@ -45,81 +45,41 @@ const MOTORS = [
     id: "vario-125",
     name: "Honda Vario 125",
     category: ["matic", "terlaris"],
-    price: 80000,
+    price: 100000,
     cc: "125cc",
     transmission: "Matic",
     status: "Tersedia",
     image: "assets/vario-125.jpeg"
   },
   {
-    id: "vario-150",
-    name: "Honda Vario 150",
-    category: ["matic", "terlaris"],
-    price: 90000,
-    cc: "150cc",
-    transmission: "Matic",
-    status: "Tersedia",
-    image: "assets/vario-150.jpeg"
-  },
-  {
     id: "vario-160",
     name: "Honda Vario 160",
     category: ["matic", "terlaris"],
-    price: 100000,
+    price: 120000,
     cc: "160cc",
     transmission: "Matic",
     status: "Tersedia",
     image: "assets/foto motor/vario160.jpeg"
   },
   {
+    id: "nmax-155",
+    name: "Honda N-MAX 150",
+    category: ["matic", "terlaris"],
+    price: 150000,
+    cc: "150cc",
+    transmission: "Matic",
+    status: "Tersedia",
+    image: "assets/foto motor/nmax155.jpeg"
+  },
+  {
     id: "pcx-160",
     name: "Honda PCX 160",
     category: ["matic", "terlaris"],
-    price: 120000,
+    price: 130000,
     cc: "160cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/pcx.jpeg"
-  },
-  {
-    id: "nmax",
-    name: "Yamaha NMAX",
-    category: ["matic", "terlaris"],
-    price: 115000,
-    cc: "155cc",
-    transmission: "Matic",
-    status: "Tersedia",
-    image: "assets/foto motor/nmax.jpeg"
-  },
-  {
-    id: "nmax-155",
-    name: "NMAX 155",
-    category: ["matic", "terlaris"],
-    price: 110000,
-    cc: "155cc",
-    transmission: "Matic",
-    status: "Tersedia",
-    image: "assets/nmax155.jpeg"
-  },
-  {
-    id: "fazzio",
-    name: "Yamaha Fazzio",
-    category: ["matic"],
-    price: 75000,
-    cc: "125cc",
-    transmission: "Matic",
-    status: "Tersedia",
-    image: "assets/fazzio.jpg"
-  },
-  {
-    id: "lexi",
-    name: "Yamaha Lexi",
-    category: ["matic"],
-    price: 85000,
-    cc: "125cc",
-    transmission: "Matic",
-    status: "Tersedia",
-    image: "assets/lexi.jpg"
+    image: "assets/foto motor/pcx.jpeg"
   }
 ];
 
