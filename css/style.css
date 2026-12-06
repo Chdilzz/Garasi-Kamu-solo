@@ -1058,7 +1058,7 @@ footer h4 {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  transform: scale(1.28) !important;
+  transform: scale(1.24) !important;
   border-radius: 50% !important;
   display: block !important;
   font-size: 0 !important;
@@ -1337,5 +1337,16 @@ footer h4 {
   .float-item.wa-main {
     width: 50px !important;
     height: 50px !important;
+  }
+}
+
+/* ===== JARAK SCROLL AGAR TIDAK TERTUTUP HEADER ===== */
+#motor {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 650px) {
+  #motor {
+    scroll-margin-top: 84px;
   }
 }
