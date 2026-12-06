@@ -1029,14 +1029,14 @@ footer h4 {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  gap: 10px !important;
+  gap: 11px !important;
   z-index: 9999 !important;
 }
 
 .float-item,
 .float-item.wa-main {
-  width: 56px !important;
-  height: 56px !important;
+  width: 62px !important;
+  height: 62px !important;
   border-radius: 50% !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -1045,7 +1045,7 @@ footer h4 {
   color: #FFFFFF !important;
   opacity: 1 !important;
   padding: 0 !important;
-  border: 2px solid #FFFFFF !important;
+  border: none !important;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
@@ -1083,8 +1083,8 @@ footer h4 {
 }
 
 .float-item svg {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   display: block;
 }
 
@@ -1354,18 +1354,19 @@ footer h4 {
   .float-stack {
     right: 14px !important;
     bottom: 14px !important;
-    gap: 8px !important;
+    gap: 9px !important;
   }
 
   .float-item,
   .float-item.wa-main {
-    width: 50px !important;
-    height: 50px !important;
+    width: 56px !important;
+    height: 56px !important;
+    border: none !important;
   }
 
   .float-item svg {
-    width: 21px;
-    height: 21px;
+    width: 25px;
+    height: 25px;
   }
 }
 
