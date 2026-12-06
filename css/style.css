@@ -574,6 +574,7 @@ h2 {
 
 .motor-image {
   width: 100%;
+  min-height: 150px;
   background: linear-gradient(135deg, #E7FAFA, #F1EFFF);
   display: flex;
   align-items: center;
