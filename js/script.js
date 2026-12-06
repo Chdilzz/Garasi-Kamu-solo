@@ -2,6 +2,26 @@ const WA_NUMBER = "62895628533344";
 
 const MOTORS = [
   {
+    id: "beat-deluxe",
+    name: "Honda Beat Deluxe",
+    category: ["matic"],
+    price: 65000,
+    cc: "110cc",
+    transmission: "Matic",
+    status: "Tersedia",
+    image: "assets/beat.jpg"
+  },
+  {
+    id: "beat-street",
+    name: "Honda Beat Street",
+    category: ["matic"],
+    price: 65000,
+    cc: "110cc",
+    transmission: "Matic",
+    status: "Tersedia",
+    image: "assets/beat-street.jpg"
+  },
+  {
     id: "scoopy-prestise",
     name: "Honda Scoopy Prestige",
     category: ["matic", "terlaris"],
@@ -10,6 +30,16 @@ const MOTORS = [
     transmission: "Matic",
     status: "Tersedia",
     image: "assets/scoopy.jpg"
+  },
+  {
+    id: "genio",
+    name: "Honda Genio",
+    category: ["matic"],
+    price: 65000,
+    cc: "110cc",
+    transmission: "Matic",
+    status: "Tersedia",
+    image: "assets/genio.jpg"
   },
   {
     id: "vario-125",
@@ -22,17 +52,37 @@ const MOTORS = [
     image: "assets/vario-125.jpg"
   },
   {
-    id: "beat-deluxe",
-    name: "Honda Beat Deluxe",
-    category: ["matic"],
-    price: 65000,
-    cc: "110cc",
+    id: "vario-150",
+    name: "Honda Vario 150",
+    category: ["matic", "terlaris"],
+    price: 90000,
+    cc: "150cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/beat.jpg"
+    image: "assets/vario-150.jpg"
   },
   {
-    id: "nmax-neo",
+    id: "vario-160",
+    name: "Honda Vario 160",
+    category: ["matic", "terlaris"],
+    price: 100000,
+    cc: "160cc",
+    transmission: "Matic",
+    status: "Tersedia",
+    image: "assets/vario-160.jpg"
+  },
+  {
+    id: "pcx-160",
+    name: "Honda PCX 160",
+    category: ["matic", "terlaris"],
+    price: 120000,
+    cc: "160cc",
+    transmission: "Matic",
+    status: "Tersedia",
+    image: "assets/pcx.jpg"
+  },
+  {
+    id: "nmax",
     name: "Yamaha NMAX",
     category: ["matic", "terlaris"],
     price: 115000,
@@ -40,6 +90,36 @@ const MOTORS = [
     transmission: "Matic",
     status: "Tersedia",
     image: "assets/nmax.jpg"
+  },
+  {
+    id: "aerox-155",
+    name: "Yamaha Aerox 155",
+    category: ["matic", "terlaris"],
+    price: 110000,
+    cc: "155cc",
+    transmission: "Matic",
+    status: "Tersedia",
+    image: "assets/aerox.jpg"
+  },
+  {
+    id: "fazzio",
+    name: "Yamaha Fazzio",
+    category: ["matic"],
+    price: 75000,
+    cc: "125cc",
+    transmission: "Matic",
+    status: "Tersedia",
+    image: "assets/fazzio.jpg"
+  },
+  {
+    id: "lexi",
+    name: "Yamaha Lexi",
+    category: ["matic"],
+    price: 85000,
+    cc: "125cc",
+    transmission: "Matic",
+    status: "Tersedia",
+    image: "assets/lexi.jpg"
   }
 ];
 
@@ -284,7 +364,6 @@ if (bookingForm) {
   });
 }
 
-// Dropdown IG di Footer
 if (igToggleBtn && igMenu) {
   igToggleBtn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -297,7 +376,6 @@ if (igToggleBtn && igMenu) {
   });
 }
 
-// Dropdown IG Melayang Pojok Kanan Bawah
 if (floatIgToggleBtn && floatIgMenu) {
   floatIgToggleBtn.addEventListener("click", (e) => {
     e.stopPropagation();
