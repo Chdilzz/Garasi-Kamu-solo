@@ -176,6 +176,7 @@ function getFilteredMotors() {
   return list;
 }
 
+/* === MULAI LETAK PERBAIKAN RENDER KARTU MOTOR === */
 function renderMotors() {
   if (!motorGrid) return;
   const list = getFilteredMotors();
@@ -215,6 +216,7 @@ function renderMotors() {
     });
   });
 }
+/* === AKHIR LETAK PERBAIKAN RENDER KARTU MOTOR === */
 
 function openBookingModal(motorId) {
   if (!bookingModal) return;
