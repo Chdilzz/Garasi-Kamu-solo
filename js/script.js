@@ -1,4 +1,4 @@
-const WA_NUMBER = "62895628533344";
+const ADMIN_WA = "62895628533344";
 
 const MOTORS = [
   {
@@ -97,40 +97,75 @@ const mainNav = document.getElementById("mainNav");
 const bookingModal = document.getElementById("bookingModal");
 const closeModal = document.getElementById("closeModal");
 const bookingForm = document.getElementById("bookingForm");
-const selectedMotor = document.getElementById("selectedMotor");
 const customerName = document.getElementById("customerName");
 const customerPhone = document.getElementById("customerPhone");
+const selectedMotor = document.getElementById("selectedMotor");
 const startDate = document.getElementById("startDate");
-const duration = document.getElementById("duration");
-const totalPrice = document.getElementById("totalPrice");
-
-const waDisplay = document.getElementById("waDisplay");
-const footerWa = document.getElementById("footerWa");
-const yearEl = document.getElementById("year");
-
-const igToggleBtn = document.getElementById("igToggleBtn");
-const igMenu = document.getElementById("igMenu");
-const floatIgToggleBtn = document.getElementById("floatIgToggleBtn");
-const floatIgMenu = document.getElementById("floatIgMenu");
+const durationSelect = document.getElementById("duration");
+const totalPriceEl = document.getElementById("totalPrice");
 
 function formatRupiah(num) {
   return "Rp" + Number(num || 0).toLocaleString("id-ID");
 }
 
+function hasCategory(motor, cat) {
+  if (!cat || cat === "semua") return true;
+  if (Array.isArray(motor.category)) return motor.category.includes(cat);
+  return motor.category === cat;
+}
+
+function isTerlaris(motor) {
+  return Array.isArray(motor.category) && motor.category.includes("terlaris");
+}
+
+function calculateRentalCost(dailyPrice, durationVal) {
+  const dur = parseFloat(durationVal);
+  if (dur === 0.5) {
+    return Math.max(0, Number(dailyPrice) - 20000);
+  }
+  const days = Math.max(1, Math.round(dur || 1));
+  return Number(dailyPrice) * days;
+}
+
+function getDurationLabel(durationVal) {
+  const dur = parseFloat(durationVal);
+  if (dur === 0.5) return "12 Jam";
+  const days = Math.max(1, Math.round(dur || 1));
+  return `${days} Hari`;
+}
+
+function updateTotalPrice() {
+  if (!selectedMotor || !durationSelect || !totalPriceEl) return;
+  const opt = selectedMotor.options[selectedMotor.selectedIndex];
+  const dailyPrice = opt ? Number(opt.getAttribute("data-price") || 0) : 0;
+  const total = calculateRentalCost(dailyPrice, durationSelect.value);
+  totalPriceEl.textContent = formatRupiah(total);
+}
+
+function populateMotorOptions(chosenId) {
+  if (!selectedMotor) return;
+  selectedMotor.innerHTML = MOTORS.map(
+    (m) => `<option value="${m.id}" data-price="${m.price}">${m.name} (${formatRupiah(m.price)}/hari)</option>`
+  ).join("");
+  if (chosenId) {
+    selectedMotor.value = chosenId;
+  }
+  updateTotalPrice();
+}
+
 function getFilteredMotors() {
   const keyword = (searchInput ? searchInput.value : "").trim().toLowerCase();
-  const catDropdown = categorySelect ? categorySelect.value : "semua";
+  const catVal = categorySelect ? categorySelect.value : "semua";
   const sortVal = sortSelect ? sortSelect.value : "default";
 
-  let list = MOTORS.filter((item) => {
-    const matchFilter = activeFilter === "semua" || item.category.includes(activeFilter);
-    const matchCat = catDropdown === "semua" || item.category.includes(catDropdown);
+  let list = MOTORS.filter((m) => {
+    const matchTab = hasCategory(m, activeFilter);
+    const matchCat = hasCategory(m, catVal);
     const matchSearch =
       !keyword ||
-      item.name.toLowerCase().includes(keyword) ||
-      item.cc.toLowerCase().includes(keyword) ||
-      item.transmission.toLowerCase().includes(keyword);
-    return matchFilter && matchCat && matchSearch;
+      m.name.toLowerCase().includes(keyword) ||
+      (m.cc && m.cc.toLowerCase().includes(keyword));
+    return matchTab && matchCat && matchSearch;
   });
 
   if (sortVal === "low") {
@@ -138,7 +173,6 @@ function getFilteredMotors() {
   } else if (sortVal === "high") {
     list = [...list].sort((a, b) => b.price - a.price);
   }
-
   return list;
 }
 
@@ -147,29 +181,27 @@ function renderMotors() {
   const list = getFilteredMotors();
 
   if (!list.length) {
-    motorGrid.innerHTML = '<div class="empty">Motor tidak ditemukan. Coba kata kunci atau filter lain.</div>';
+    motorGrid.innerHTML = '<div class="empty">Motor tidak ditemukan. Coba kata kunci atau kategori lain.</div>';
     return;
   }
 
   motorGrid.innerHTML = list
     .map(
-      (motor) => `
+      (m) => `
       <article class="motor-card">
         <div class="motor-image">
-          <span class="availability">${motor.status}</span>
-          <img src="${motor.image}" alt="${motor.name}" onerror="this.style.display='none'">
+          ${isTerlaris(m) ? '<span class="badge">Terlaris</span>' : ""}
+          <img src="${m.image}" alt="${m.name}" onerror="this.src='assets/logo-garasi-kamu.jpg'">
         </div>
-        <div class="motor-info">
-          <div class="motor-type">${motor.category.join(" • ")}</div>
-          <h3>${motor.name}</h3>
-          <div class="specs">
-            <span>${motor.cc}</span>
-            <span>•</span>
-            <span>${motor.transmission}</span>
-          </div>
+        <div class="motor-body">
+          <h3>${m.name}</h3>
+          <div class="specs"><span>${m.cc || ""}</span> • <span>${m.transmission || "Matic"}</span> • <span>${m.status || "Tersedia"}</span></div>
           <div class="price-row">
-            <div class="price">${formatRupiah(motor.price)}<small>/hari</small></div>
-            <button type="button" class="book-small" data-motor-id="${motor.id}">Booking</button>
+            <div>
+              <div class="price">${formatRupiah(m.price)} <small>/hari</small></div>
+              <small style="opacity:0.8">12 Jam: ${formatRupiah(Math.max(0, m.price - 20000))}</small>
+            </div>
+            <button type="button" class="book-small" data-motor-id="${m.id}">Sewa</button>
           </div>
         </div>
       </article>
@@ -184,54 +216,32 @@ function renderMotors() {
   });
 }
 
-function populateMotorSelect() {
-  if (!selectedMotor) return;
-  selectedMotor.innerHTML = MOTORS.map(
-    (m) => `<option value="${m.id}" data-price="${m.price}">${m.name} (${formatRupiah(m.price)}/hari)</option>`
-  ).join("");
-}
-
-function updateTotalPrice() {
-  if (!selectedMotor || !duration || !totalPrice) return;
-  const opt = selectedMotor.options[selectedMotor.selectedIndex];
-  const unitPrice = opt ? Number(opt.getAttribute("data-price") || 0) : 0;
-  const durVal = Number(duration.value || 1);
-
-  // Jika pilih 12 jam (value="0.5"), harga 1 hari dikurangi 20.000
-  const estimated = durVal === 0.5 ? Math.max(0, unitPrice - 20000) : unitPrice * durVal;
-  totalPrice.textContent = formatRupiah(estimated);
-}
-
 function openBookingModal(motorId) {
   if (!bookingModal) return;
-  populateMotorSelect();
-  if (motorId && selectedMotor) {
-    selectedMotor.value = motorId;
-  }
+  populateMotorOptions(motorId || MOTORS[0].id);
   if (startDate && !startDate.value) {
-    const today = new Date().toISOString().split("T")[0];
-    startDate.value = today;
+    startDate.value = new Date().toISOString().split("T")[0];
   }
-  if (duration) {
-    duration.value = "1";
+  if (durationSelect) {
+    durationSelect.value = "1";
   }
   updateTotalPrice();
   bookingModal.classList.add("show");
 }
 
 function closeBookingModal() {
-  if (!bookingModal) return;
-  bookingModal.classList.remove("show");
+  if (bookingModal) bookingModal.classList.remove("show");
 }
+
+if (selectedMotor) selectedMotor.addEventListener("change", updateTotalPrice);
+if (durationSelect) durationSelect.addEventListener("change", updateTotalPrice);
 
 if (filtersEl) {
   filtersEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".filter");
     if (!btn) return;
     activeFilter = btn.getAttribute("data-filter") || "semua";
-    if (categorySelect) {
-      categorySelect.value = activeFilter;
-    }
+    if (categorySelect) categorySelect.value = activeFilter;
     filtersEl.querySelectorAll(".filter").forEach((el) => el.classList.remove("active"));
     btn.classList.add("active");
     renderMotors();
@@ -250,21 +260,8 @@ if (categorySelect) {
   });
 }
 
-if (sortSelect) {
-  sortSelect.addEventListener("change", renderMotors);
-}
-
-if (searchInput) {
-  searchInput.addEventListener("input", renderMotors);
-  searchInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      renderMotors();
-      const target = document.getElementById("motor");
-      if (target) target.scrollIntoView({ behavior: "smooth" });
-    }
-  });
-}
+if (sortSelect) sortSelect.addEventListener("change", renderMotors);
+if (searchInput) searchInput.addEventListener("input", renderMotors);
 
 if (searchBtn) {
   searchBtn.addEventListener("click", () => {
@@ -275,121 +272,94 @@ if (searchBtn) {
 }
 
 if (menuBtn && mainNav) {
-  menuBtn.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
-  });
-
-  mainNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-    });
-  });
+  menuBtn.addEventListener("click", () => mainNav.classList.toggle("open"));
+  mainNav.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => mainNav.classList.remove("open"))
+  );
 }
 
-if (closeModal) {
-  closeModal.addEventListener("click", closeBookingModal);
-}
-
+if (closeModal) closeModal.addEventListener("click", closeBookingModal);
 if (bookingModal) {
   bookingModal.addEventListener("click", (e) => {
-    if (e.target === bookingModal) {
-      closeBookingModal();
-    }
+    if (e.target === bookingModal) closeBookingModal();
   });
-}
-
-if (selectedMotor) {
-  selectedMotor.addEventListener("change", updateTotalPrice);
-}
-
-if (duration) {
-  duration.addEventListener("change", updateTotalPrice);
 }
 
 if (bookingForm) {
   bookingForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const opt = selectedMotor ? selectedMotor.options[selectedMotor.selectedIndex] : null;
-    const motorLabel = opt ? opt.textContent : "-";
-    const durOpt = duration ? duration.options[duration.selectedIndex] : null;
-    const durasiLabel = durOpt ? durOpt.textContent : "1 Hari";
+
+    const motorObj = MOTORS.find((m) => m.id === selectedMotor.value) || MOTORS[0];
+    const motorName = motorObj ? motorObj.name : "-";
+    const durVal = durationSelect ? durationSelect.value : "1";
+    const durLabel = getDurationLabel(durVal);
+    const totalCost = formatRupiah(calculateRentalCost(motorObj.price, durVal));
+
+    let tanggalFormatted = startDate ? startDate.value : "-";
+    if (startDate && startDate.value) {
+      const dateObj = new Date(startDate.value + "T00:00:00");
+      tanggalFormatted = dateObj.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
 
     const pesan = [
-      "Halo GARASI KAMU, saya ingin booking motor:",
-      `• Nama: ${customerName ? customerName.value.trim() : "-"}`,
-      `• No. WA: ${customerPhone ? customerPhone.value.trim() : "-"}`,
-      `• Motor: ${motorLabel}`,
-      `• Tanggal Mulai: ${startDate ? startDate.value : "-"}`,
-      `• Durasi: ${durasiLabel}`,
-      `• Estimasi Biaya: ${totalPrice ? totalPrice.textContent : "Rp0"}`
+      "Halo *GARASI KAMU – Rental Motor Solo*, saya ingin booking motor:",
+      `• *Nama:* ${customerName ? customerName.value.trim() : "-"}`,
+      `• *No. WhatsApp:* ${customerPhone ? customerPhone.value.trim() : "-"}`,
+      `• *Pilihan Motor:* ${motorName}`,
+      `• *Tanggal Mulai Sewa:* ${tanggalFormatted}`,
+      `• *Durasi Sewa:* ${durLabel}`,
+      `• *Estimasi Biaya:* ${totalCost}`,
+      "",
+      "Mohon info ketersediaan unit dan syarat sewanya ya min. Terima kasih!"
     ].join("\n");
 
-    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesan)}`;
+    const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.href = waUrl;
+    }
   });
 }
 
+const igToggleBtn = document.getElementById("igToggleBtn");
+const igMenu = document.getElementById("igMenu");
 if (igToggleBtn && igMenu) {
   igToggleBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (floatIgMenu && floatIgToggleBtn) {
-      floatIgMenu.classList.remove("open");
-      floatIgToggleBtn.setAttribute("aria-expanded", "false");
-    }
-    const isOpen = igMenu.classList.toggle("open");
-    igToggleBtn.setAttribute("aria-expanded", String(isOpen));
+    const open = igMenu.classList.toggle("open");
+    igToggleBtn.setAttribute("aria-expanded", String(open));
   });
 }
 
+const floatIgToggleBtn = document.getElementById("floatIgToggleBtn");
+const floatIgMenu = document.getElementById("floatIgMenu");
 if (floatIgToggleBtn && floatIgMenu) {
   floatIgToggleBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (igMenu && igToggleBtn) {
-      igMenu.classList.remove("open");
-      igToggleBtn.setAttribute("aria-expanded", "false");
-    }
-    const isOpen = floatIgMenu.classList.toggle("open");
-    floatIgToggleBtn.setAttribute("aria-expanded", String(isOpen));
+    const open = floatIgMenu.classList.toggle("open");
+    floatIgToggleBtn.setAttribute("aria-expanded", String(open));
   });
 }
 
-document.addEventListener("click", (e) => {
-  if (igMenu && igToggleBtn && !igMenu.contains(e.target) && !igToggleBtn.contains(e.target)) {
-    igMenu.classList.remove("open");
-    igToggleBtn.setAttribute("aria-expanded", "false");
-  }
-  if (floatIgMenu && floatIgToggleBtn && !floatIgMenu.contains(e.target) && !floatIgToggleBtn.contains(e.target)) {
-    floatIgMenu.classList.remove("open");
-    floatIgToggleBtn.setAttribute("aria-expanded", "false");
-  }
+document.addEventListener("click", () => {
+  if (igMenu) igMenu.classList.remove("open");
+  if (floatIgMenu) floatIgMenu.classList.remove("open");
 });
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeBookingModal();
-    if (igMenu && igToggleBtn) {
-      igMenu.classList.remove("open");
-      igToggleBtn.setAttribute("aria-expanded", "false");
-    }
-    if (floatIgMenu && floatIgToggleBtn) {
-      floatIgMenu.classList.remove("open");
-      floatIgToggleBtn.setAttribute("aria-expanded", "false");
-    }
-  }
-});
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-if (waDisplay) {
-  waDisplay.textContent = "+62 895-6285-33344";
-}
+const waDisplay = document.getElementById("waDisplay");
+if (waDisplay) waDisplay.textContent = "+62 895-6285-33344";
 
+const footerWa = document.getElementById("footerWa");
 if (footerWa) {
-  footerWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo GARASI KAMU, saya ingin bertanya sewa motor.")}`;
+  footerWa.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Halo GARASI KAMU, saya ingin bertanya sewa motor.")}`;
 }
 
-if (yearEl) {
-  yearEl.textContent = String(new Date().getFullYear());
-}
-
-populateMotorSelect();
 renderMotors();
-updateTotalPrice();
+populateMotorOptions(MOTORS[0].id);
