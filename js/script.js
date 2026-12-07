@@ -191,7 +191,6 @@ function renderMotors() {
       (m) => `
       <article class="motor-card">
         <div class="motor-image">
-          ${isTerlaris(m) ? '<span class="badge">Terlaris</span>' : ""}
           <img src="${m.image}" alt="${m.name}" onerror="this.src='assets/logo-garasi-kamu.jpg'">
         </div>
         <div class="motor-body">
