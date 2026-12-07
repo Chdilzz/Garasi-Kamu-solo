@@ -197,9 +197,9 @@ function renderMotors() {
           <h3>${m.name}</h3>
           <div class="specs"><span>${m.cc || ""}</span> • <span>${m.transmission || "Matic"}</span> • <span>${m.status || "Tersedia"}</span></div>
           <div class="price-row">
-            <div>
+            <div class="price-info">
               <div class="price">${formatRupiah(m.price)} <small>/hari</small></div>
-              <small style="opacity:0.8">12 Jam: ${formatRupiah(Math.max(0, m.price - 20000))}</small>
+              <div class="price-sub">12 Jam: ${formatRupiah(Math.max(0, m.price - 20000))}</div>
             </div>
             <button type="button" class="book-small" data-motor-id="${m.id}">Sewa</button>
           </div>
