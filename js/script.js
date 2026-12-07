@@ -306,15 +306,16 @@ if (bookingForm) {
     }
 
     const pesan = [
-      "Halo *GARASI KAMU – Rental Motor Solo*, saya ingin booking motor:",
-      `• *Nama:* ${customerName ? customerName.value.trim() : "-"}`,
-      `• *No. WhatsApp:* ${customerPhone ? customerPhone.value.trim() : "-"}`,
-      `• *Pilihan Motor:* ${motorName}`,
-      `• *Tanggal Mulai Sewa:* ${tanggalFormatted}`,
-      `• *Durasi Sewa:* ${durLabel}`,
-      `• *Estimasi Biaya:* ${totalCost}`,
+      "Halo GARASI KAMU - Rental Motor Solo, saya ingin booking motor:",
       "",
-      "Mohon info ketersediaan unit dan syarat sewanya ya min. Terima kasih!"
+      `Nama: ${customerName ? customerName.value.trim() : "-"}`,
+      `No. WhatsApp: ${customerPhone ? customerPhone.value.trim() : "-"}`,
+      `Pilihan Motor: ${motorName}`,
+      `Tanggal Mulai Sewa: ${tanggalFormatted}`,
+      `Durasi Sewa: ${durLabel}`,
+      `Estimasi Biaya: ${totalCost}`,
+      "",
+      "Mohon info ketersediaan unit dan syarat sewanya ya min. Terima kasih."
     ].join("\n");
 
     const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesan)}`;
