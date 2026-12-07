@@ -79,7 +79,7 @@ const MOTORS = [
     cc: "160cc",
     transmission: "Matic",
     status: "Tersedia",
-    image: "assets/foto motor/pcx.jpeg"
+    image: "assets/foto motor/pcx160.jpeg"
   }
 ];
 
