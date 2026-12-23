@@ -114,10 +114,6 @@ function hasCategory(motor, cat) {
   return motor.category === cat;
 }
 
-function isTerlaris(motor) {
-  return Array.isArray(motor.category) && motor.category.includes("terlaris");
-}
-
 function calculateRentalCost(dailyPrice, durationVal) {
   const dur = parseFloat(durationVal);
   if (dur === 0.5) {
@@ -190,7 +186,7 @@ function renderMotors() {
       (m) => `
       <article class="motor-card">
         <div class="motor-image">
-          <img src="${m.image}" alt="${m.name}" onerror="this.src='assets/logo-garasi-kamu.jpg'">
+          <img src="${m.image}" alt="${m.name}" loading="lazy" onerror="this.onerror=null;this.src='assets/logo-garasi-kamu.jpg'">
         </div>
         <div class="motor-body">
           <h3>${m.name}</h3>
@@ -215,12 +211,19 @@ function renderMotors() {
   });
 }
 
+function setMinStartDate() {
+  if (!startDate) return;
+  const today = new Date().toISOString().split("T")[0];
+  startDate.min = today;
+  if (!startDate.value || startDate.value < today) {
+    startDate.value = today;
+  }
+}
+
 function openBookingModal(motorId) {
   if (!bookingModal) return;
   populateMotorOptions(motorId || MOTORS[0].id);
-  if (startDate && !startDate.value) {
-    startDate.value = new Date().toISOString().split("T")[0];
-  }
+  setMinStartDate();
   if (durationSelect) {
     durationSelect.value = "1";
   }
@@ -346,8 +349,28 @@ if (floatIgToggleBtn && floatIgMenu) {
 }
 
 document.addEventListener("click", () => {
-  if (igMenu) igMenu.classList.remove("open");
-  if (floatIgMenu) floatIgMenu.classList.remove("open");
+  if (igMenu) {
+    igMenu.classList.remove("open");
+    if (igToggleBtn) igToggleBtn.setAttribute("aria-expanded", "false");
+  }
+  if (floatIgMenu) {
+    floatIgMenu.classList.remove("open");
+    if (floatIgToggleBtn) floatIgToggleBtn.setAttribute("aria-expanded", "false");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeBookingModal();
+    if (igMenu) {
+      igMenu.classList.remove("open");
+      if (igToggleBtn) igToggleBtn.setAttribute("aria-expanded", "false");
+    }
+    if (floatIgMenu) {
+      floatIgMenu.classList.remove("open");
+      if (floatIgToggleBtn) floatIgToggleBtn.setAttribute("aria-expanded", "false");
+    }
+  }
 });
 
 const yearEl = document.getElementById("year");
@@ -361,5 +384,6 @@ if (footerWa) {
   footerWa.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Halo GARASI KAMU, saya ingin bertanya sewa motor.")}`;
 }
 
+setMinStartDate();
 renderMotors();
 populateMotorOptions(MOTORS[0].id);
